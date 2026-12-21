@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MDM Executive Work Tracking Dashboard</title>
+<meta name="claude:search" content="แดชบอร์ดภาษาไทยสำหรับผู้บริหารเพื่อติดตามงานบริหารนิติบุคคลอาคารชุด มีสรุปตัวเลข กราฟสถานะ ตารางงาน ความเสี่ยง และแผนดำเนินการ">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef2f7;--card:#fff;--ink:#14213d;--mute:#5b6880;--line:#d8e0ec;--navy:#0f2350;--sky:#dcebfa;--g:#1f8a5b;--b:#2f7fd1;--n:#9aa5b5;--r:#c8323c;--o:#d98a0b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1428;--card:#13203b;--ink:#e8eefa;--mute:#a3b0c8;--line:#2a3a5c;--sky:#1c3156}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1428;--card:#13203b;--ink:#e8eefa;--mute:#a3b0c8;--line:#2a3a5c;--sky:#1c3156}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Sarabun,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 16px}header h1{margin:0;font-size:1.35rem}header p{margin:2px 0;font-size:.9rem;opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+nav a{padding:6px 12px;border-radius:4px;color:var(--ink);text-decoration:none}nav a.on{background:var(--navy);color:#fff}
+main{max-width:1200px;margin:auto;padding:16px}section{display:none}section.on{display:block}
+h2{font-size:1.15rem;margin:8px 0}h3{font-size:1rem;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:12px;min-width:0}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.kpi div{background:var(--card);border-top:4px solid var(--c,var(--navy));padding:10px 12px}.kpi b{display:block;font-size:2rem;line-height:1.2}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--sky)}
+.tag{display:inline-block;padding:0 8px;border-radius:10px;color:#fff;white-space:nowrap;font-size:.82rem}
+tr.hot td{background:rgba(200,50,60,.11)}
+.row{display:grid;grid-template-columns:minmax(120px,190px) 1fr 30px;gap:8px;align-items:center;margin:6px 0}.track{display:flex;height:18px}.track i{color:#fff;font-style:normal;font-size:.75rem;text-align:center;line-height:18px}
+.donut{width:180px;height:180px;border-radius:50%;margin:auto;display:grid;place-items:center}.donut div{width:110px;height:110px;border-radius:50%;background:var(--card);display:grid;place-content:center;text-align:center}
+.key{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:.85rem}.key i{display:inline-block;width:10px;height:10px;margin-right:4px}
+li{margin-bottom:5px}
+@media print{section{display:block}nav{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header><h1>MDM MANAGEMENT GROUP<br>EXECUTIVE WORK TRACKING DASHBOARD</h1>
+<p>นิติบุคคลอาคารชุด พอส บีสุขุมวิท 107, เลขที่เอกสาร AP6912-001</p>
+<p>วันที่จัดทำรายงาน 21/12/2569, ช่วงเวลาแผน ธันวาคม 2569 ถึง มกราคม 2570</p></header>
+<nav></nav><main></main>
+<script>
+const M='ผู้จัดการ',C='ส่วนกลาง',AC='บัญชีส่วนกลาง',E='วิศวกรรมส่วนกลาง',V='ผู้รับเหมาภายนอก';
+const L='กฎหมาย/นิติกรรม',A='บัญชี',F='ซ่อมบำรุง',P='จัดซื้อจัดจ้าง',NA='ไม่มีข้อมูลในเอกสาร';
+const S=['เสร็จแล้ว','อยู่ระหว่างดำเนินการ','ยังไม่เริ่มดำเนินการ'],SC=['var(--g)','var(--b)','var(--n)'],PR=['สูง','กลาง','ต่ำ'],PC=['var(--r)','var(--o)','var(--n)'];
+const CA=['รอเอกสารจากกรรมการ','รอการอนุมัติจากกรรมการ','รอตรวจสอบเอกสาร','รอกำหนดงบประมาณ','รอสำรวจหน้างาน/เสนอราคา','ปัญหาระบบอาคาร (ปิดระบบ)','รอสมาชิกชำระเงิน','อื่น ๆ'];
+// ชื่องาน, ประเภท, ผู้รับผิดชอบ, ความสำคัญ, สถานะ, หมายเหตุ, ปัญหา, ขั้นตอนถัดไป, ผู้ประสาน, สาเหตุ
+const D=[
+['เปลี่ยนแปลงผู้จัดการนิติบุคคลอาคารชุด',L,M,0,2,'ขอเอกสารผู้จัดการนิติและกรรมการ',NA,'รวบรวมเอกสารให้ครบ','กรรมการ, ผู้จัดการนิติ',0],
+['ติดต่อไทยพาณิชย์ทำ SCB Anywhere',A,M,0,2,'ขอเอกสารหนังสือมอบผู้จัดการนิติและกรรมการ',NA,'รับหนังสือมอบแล้วติดต่อธนาคาร','กรรมการ, ธนาคารไทยพาณิชย์',0],
+['หาบริษัทปิดงบปี 64-65',A,C,0,1,'เคยเสนอราคาเทียบแล้ว รออนุมัติจากกรรมการในที่ประชุม','ปัญหาต่อเนื่องจากปี 64 ผู้สอบไม่ได้เซ็นงบ และงบปี 67 ถึงปัจจุบันผู้สอบไม่รับรอง เป็นเพียงงบดราฟ','เสนอที่ประชุมกรรมการเพื่ออนุมัติ','กรรมการ, บริษัทปิดงบ',1],
+['ติดตามค่าส่วนกลางค้างชำระ',A,M,0,1,'นิติบุคคลส่งเอกสารแจ้งเตือนครั้งที่ 1 แล้ว','มีค่าส่วนกลางค้างชำระ','ติดตามผลการแจ้งเตือนและการชำระ','สมาชิกที่ค้างชำระ',6],
+['เปลี่ยนแปลงเอกสารผู้มีอำนาจลงนาม ธนาคารกรุงเทพ และกสิกร สาขาอิมพิเรียล',A,M,0,1,'ติดตามเอกสารกรรมการและไปดำเนินการที่ธนาคาร',NA,'รับเอกสารกรรมการแล้วไปธนาคาร','กรรมการ, ธนาคารกรุงเทพ, ธนาคารกสิกร',0],
+['เบิกกระทบเงินสดย่อย',A,M,0,1,'ผู้จัดการตั้งเบิกกระทบยอดและส่งสรุปรายจ่ายให้กรรมการ',NA,'ส่งสรุปรายจ่ายให้กรรมการ','กรรมการ',7],
+['เอกสารงบปี 64-69',A,AC,0,1,'อยู่ระหว่างตรวจสอบเอกสาร',NA,'ตรวจสอบเอกสารให้เสร็จ',AC,2],
+['รายการลูกหนี้ค้างชำระ',A,M,0,0,'ผู้จัดการส่งเอกสารรายการลูกหนี้ค้างชำระ ณ วันที่ 21/12/2569',NA,'ใช้ติดตามหนี้ค้างต่อ',M,-1],
+['เอกสารงบกระแสเดือน 11/69',A,AC,0,1,'อยู่ระหว่างตรวจสอบเอกสาร',NA,'ตรวจสอบเอกสารให้เสร็จ',AC,2],
+['เอกสารงบเดือน รอบบัญชี 12/68-11/69',A,AC,0,1,'อยู่ระหว่างตรวจสอบเอกสาร',NA,'ตรวจสอบเอกสารให้เสร็จ',AC,2],
+['เอกสารบังคับคดี',L,M,0,1,'ตามเงินบุริมสิทธิ์กับบังคับคดีห้อง 98/10, 98/23, 98/30 และตามค่าปรับเงินเพิ่มห้อง 98/62',NA,'ติดตามเงินและค่าปรับเงินเพิ่ม','กรมบังคับคดี, ห้อง 98/62',7],
+['ตัวแตะคีย์การ์ด ชั้น 8',F,E,1,2,'เคยเสนอราคาเทียบแล้ว รออนุมัติจากกรรมการในที่ประชุม',NA,'เสนอที่ประชุมกรรมการเพื่ออนุมัติ','กรรมการ',1],
+['ปรับพื้นที่ดาดฟ้า ทุบกระถางต้นไม้ปรับเป็นพื้นที่นั่งเล่นและปลูกต้นไม้พุ่มเตี้ย',P,E,1,2,'เคยเสนอแผนงานแต่ยังไม่ได้สำรวจราคาปรับปรุง',NA,'สำรวจราคาแล้วเสนอกรรมการ','ผู้รับเหมา, กรรมการ',4],
+['ยาแนวกันซึมสระว่ายน้ำ',P,E,0,2,'รอเสนอและกำหนดงบประมาณ',NA,'ขอราคาและเสนองบ','ผู้รับเหมา, กรรมการ',3],
+['น้ำรั่วลานจอดรถมอเตอร์ไซค์และบริเวณส่วนกลาง',P,E,0,2,'ยังไม่ได้เสนอราคาและนัดผู้รับเหมาประเมินหน้างาน','น้ำรั่ว','นัดผู้รับเหมาประเมินหน้างาน','ผู้รับเหมา',4],
+['ฝ้าล็อบบี้น้ำรั่วมาจากระเบียงห้อง 98/12',F,V,1,1,'ใช้เงินสดย่อยซ่อมชั่วคราว ติดตามค่าซ่อมกับสมาชิกห้อง 98/12','น้ำรั่วจากระเบียงห้อง 98/12','ติดตามค่าซ่อม และตรวจว่าหยุดรั่วแล้ว','สมาชิกห้อง 98/12, ผู้รับเหมา',6],
+['ไฟฉุกเฉินชำรุด 12 ตัว',P,V,0,2,'รอเสนอและกำหนดงบประมาณ','อุปกรณ์ชำรุด 12 ตัว','ขอราคาและเสนองบ','ผู้รับเหมา, กรรมการ',3],
+['ป้ายทางหนีไฟชำรุดทั้งหมด',P,V,2,2,'รอเสนอและกำหนดงบประมาณ','ป้ายชำรุดทั้งหมด','ขอราคาและเสนองบ','ผู้รับเหมา, กรรมการ',3],
+['ระบบบำบัดน้ำเสียใช้งานไม่ได้',P,V,0,2,'ปิดระบบไว้','ระบบใช้งานไม่ได้','ให้ผู้รับเหมาตรวจสอบและเสนอราคา','ผู้รับเหมา, กรรมการ',5],
+['ปั๊มสระว่ายน้ำชำรุด 1 ตัว',P,V,1,2,'ปิดระบบไว้','ปั๊มชำรุด','ให้ผู้รับเหมาตรวจสอบและเสนอราคา','ผู้รับเหมา, กรรมการ',5],
+['ปั๊มสูบน้ำบำบัดน้ำเสียชำรุด 2 ตัว',P,V,0,2,'รอเสนอและกำหนดงบประมาณ','ปั๊มชำรุด 2 ตัว','ขอราคาและเสนองบ','ผู้รับเหมา, กรรมการ',3],
+['ระบบป้องกันอัคคีภัยชำรุดทั้งระบบ',P,V,0,2,'รอเสนอและกำหนดงบประมาณ','ชำรุดทั้งระบบ','ขอราคาและเสนองบ เสนอเป็นวาระด่วน','ผู้รับเหมา, กรรมการ',3]
+].map((a,i)=>({t:a[0],y:a[1],o:a[2],p:a[3],s:a[4],n:a[5],x:a[6],nx:a[7],w:a[8],c:a[9],i,g:i<11?'งานบริหารจัดการ':'งานซ่อมแซม',id:(i<11?'บ':'ซ')+(i<11?i+1:i-10)}));
+const q=f=>D.filter(f),N=D.length,pc=(a,b)=>(a/b*100).toFixed(1)+'%',tag=(t,c)=>`<span class="tag" style="background:${c}">${t}</span>`;
+const st=d=>tag(S[d.s],SC[d.s]),pr=d=>tag(PR[d.p],PC[d.p]);
+const box=(h,b)=>`<div class="box"><h3>${h}</h3>${b}</div>`;
+const tb=(h,r)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.join('')}</table></div>`;
+const tr=(c,h)=>`<tr class="${h?'hot':''}">${c.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+const key=(n,c)=>`<div class="key">${n.map((x,i)=>`<span><i style="background:${c[i]}"></i>${x}</span>`).join('')}</div>`;
+const bars=(items,max,names=S,col=SC)=>items.map(([n,v])=>`<div class="row"><span>${n}</span><div class="track">${v.map((x,i)=>x?`<i style="width:${x/max*100}%;background:${col[i]}" title="${names[i]} ${x}">${x}</i>`:'').join('')}</div><b>${v.reduce((a,b)=>a+b)}</b></div>`).join('')+(names.length>1?key(names,col):'');
+const by=(l,k)=>l.map(n=>[n,S.map((_,s)=>q(d=>d[k]==n&&d.s==s).length)]);
+const sum=(l,k,hi)=>tb([hi?'ผู้รับผิดชอบ':'ประเภทงาน','ทั้งหมด',...S,hi?'สำคัญสูง':'ความสำเร็จ'],by(l,k).map(([n,v])=>{const t=q(d=>d[k]==n).length;return tr([n,t,...v,hi?q(d=>d[k]==n&&d.p==0).length:pc(v[0],t)])}).concat(tr(['รวม',N,...S.map((_,s)=>q(d=>d.s==s).length),hi?q(d=>d.p==0).length:pc(q(d=>d.s==0).length,N)])));
+const ns=S.map((_,s)=>q(d=>d.s==s).length),np=PR.map((_,p)=>q(d=>d.p==p).length),pend=q(d=>d.s>0);
+const a=ns[0]/N*100,b=a+ns[1]/N*100;
+const donut=box('สถานะงานทั้งหมด',`<div class="donut" style="background:conic-gradient(var(--g) 0 ${a}%,var(--b) 0 ${b}%,var(--n) 0)"><div><b>${N}</b>รายการ</div></div>`+key(S.map((s,i)=>`${s} ${ns[i]} (${pc(ns[i],N)})`),SC));
+const proj=box('สถานะงานแยกตามโครงการ',bars([['พอส บีสุขุมวิท 107',ns]],N)+'<p>เอกสารมีโครงการเดียว จึงยังเปรียบเทียบระหว่างโครงการไม่ได้ โครงการนี้มีงานค้าง '+pend.length+' รายการ</p>');
+const kpi=[['โครงการที่ได้รับมอบหมาย',1],['งานทั้งหมด',N],['เสร็จแล้ว',ns[0],'g'],['อยู่ระหว่างดำเนินการ',ns[1],'b'],['ยังไม่เริ่ม',ns[2],'n'],['สำคัญสูง',np[0],'r'],['สำคัญกลาง',np[1],'o'],['สำคัญต่ำ',np[2],'n'],['ความสำเร็จโดยรวม',pc(ns[0],N),'g']];
+const order=d=>d.s==0?5:d.p==0?(d.s==2?1:2):d.p==1?3:4;
+const hi=q(d=>d.p==0).sort((x,y)=>y.s-x.s);
+const risk=pend.filter(d=>d.p==0||d.i==17).sort((x,y)=>y.s-x.s||(y.i>=16)-(x.i>=16));
+const plan=[['ต้องดำเนินการทันที (สำคัญสูงและยังไม่เริ่ม)',q(d=>d.p==0&&d.s==2)],['ต้องประสานกรรมการ',[0,1,2,4,5,11].map(i=>D[i])],['ต้องประสานธนาคาร',[D[1],D[4]]],['ต้องประสานผู้รับเหมา',q(d=>d.w.includes('ผู้รับเหมา'))],['ต้องเสนอราคาและของบประมาณ',q(d=>[3,4,5].includes(d.c))],['ต้องติดตามเอกสาร',[0,1,4,6,8,9,10].map(i=>D[i])],['ต้องตรวจความเรียบร้อยก่อนปิดงาน',[D[7],D[15]]]];
+const pages=[
+['ภาพรวม',`<div class="kpi">${kpi.map(([n,v,c])=>`<div style="--c:var(--${c||'navy'})">${n}<b>${v}</b></div>`).join('')}</div>`+box('เรื่องที่ต้องเร่ง',`<b style="color:var(--r)">งานสำคัญสูงที่ยังไม่เริ่ม ${q(d=>d.p==0&&d.s==2).length} รายการ</b> รวมระบบป้องกันอัคคีภัยชำรุดทั้งระบบ ไฟฉุกเฉินชำรุด และระบบบำบัดน้ำเสียใช้งานไม่ได้`)+`<div class="grid">${donut}${proj}</div>`],
+['สถานะและประเภท',`<div class="grid">${donut}${proj}</div>`+box('ปริมาณงานตามประเภท (ตามเอกสาร)',bars(by([A,P,L,F],'y'),N)+sum([A,P,L,F],'y'))+box('การจัดกลุ่มวิเคราะห์ตามหมวดงานในเอกสาร',sum(['งานบริหารจัดการ','งานซ่อมแซม'],'g'))+'<p>เอกสารไม่ได้ระบุประเภท “วิศวกรรมและระบบอาคาร” จึงไม่นับแยก</p>'],
+['ผู้รับผิดชอบและความสำคัญ',box('ภาระงานตามผู้รับผิดชอบ (ใช้เพื่อติดตาม ไม่ใช่ประเมินผลงาน)',bars(by([M,V,E,AC,C],'o'),N)+sum([M,V,E,AC,C],'o',1))+box('จำนวนงานตามระดับความสำคัญ',bars(PR.map((n,p)=>[n,PR.map((_,j)=>j==p?np[p]:0)]),N,PR,PC))+box('งานสำคัญสูงทั้งหมด (แถวสีแดงคือยังไม่เริ่ม)',tb(['โครงการ','รายการงาน','ผู้รับผิดชอบ','สถานะ','หมายเหตุ/ปัญหา','ต้องดำเนินการต่อ (ข้อเสนอ)'],hi.map(d=>tr(['พอส บี 107',d.t,d.o,st(d),d.n+(d.x!=NA?'<br>ปัญหา: '+d.x:''),d.nx],d.s==2))))],
+['ตารางงานทั้งหมด',box(`ตารางติดตามงาน ${N} รายการ`,tb(['ลำดับ (อ้างอิง)','โครงการ','หมวดหมู่','รายการงาน','ประเภท','ผู้รับผิดชอบ','สำคัญ','สถานะ','หมายเหตุ/ความคืบหน้า','ปัญหาและอุปสรรค','งานต่อไป (ข้อเสนอ)'],[...D].sort((x,y)=>order(x)-order(y)).map((d,i)=>tr([`${i+1} (${d.id})`,'พอส บี 107',d.g,d.t,d.y,d.o,pr(d),st(d),d.n,d.x,d.nx],d.p==0&&d.s==2))))],
+['งานค้างและความเสี่ยง',box(`สาเหตุที่ต้องติดตาม (${pend.length} งานค้าง นับสาเหตุหลักงานละ 1)`,bars(CA.map((n,c)=>[n,[pend.filter(d=>d.c==c).length]]),8,['งาน'],['var(--o)'])+'<p>เป็นการจัดกลุ่มวิเคราะห์จากหมายเหตุ ส่วนการประสานธนาคารเป็นขั้นตอนถัดจากการรอเอกสาร (2 งาน) เอกสารไม่มีวันกำหนดเสร็จ จึงไม่ระบุว่างานใดล่าช้า</p>')+box('Risk Alert: งานค้างสำคัญสูง และป้ายทางหนีไฟ',tb(['งาน','สำคัญ','สถานะ','ปัญหา/หมายเหตุ','แนวทางต่อไป'],risk.map(d=>tr([d.t,pr(d),st(d),d.x!=NA?d.x:d.n,d.nx],d.s==2))))+box('รอตรวจสอบ','<ul><li>ผู้ตรวจสอบ: ส่วนหัวเอกสารระบุ นางสาวพิมพ์กุญช์ จิรชัยมาศ แต่ช่องลงชื่อระบุ นายสมศักดิ์ ปิ่นไชโย</li><li>งาน บ3 ระบุผู้รับผิดชอบ “ส่วนกลาง” ซึ่งอาจต่างจาก “บัญชีส่วนกลาง”</li><li>งาน บ3 ชื่อระบุปี 64-65 แต่หมายเหตุกล่าวถึงงบปี 67 ถึงปัจจุบันด้วย</li><li>ป้ายทางหนีไฟจัดเป็นสำคัญต่ำ ควรทบทวนเพราะเกี่ยวกับความปลอดภัย</li></ul>')],
+['แผนดำเนินการและสรุป',box('สรุปสำหรับผู้บริหาร',`<ul><li><b>ภาพรวม:</b> 1 โครงการ ${N} งาน สำคัญสูง ${np[0]} งาน</li><li><b>ความคืบหน้า:</b> เสร็จ ${ns[0]} (${pc(ns[0],N)}) กำลังทำ ${ns[1]} ยังไม่เริ่ม ${ns[2]}</li><li><b>เสร็จแล้ว:</b> รายการลูกหนี้ค้างชำระ</li><li><b>เร่งติดตาม:</b> ระบบอัคคีภัย ไฟฉุกเฉิน ระบบบำบัดน้ำเสียและปั๊ม น้ำรั่ว และงบการเงิน</li><li><b>ต้องการกรรมการสนับสนุน:</b> เอกสารและหนังสือมอบ การอนุมัติบริษัทปิดงบและคีย์การ์ด และงบประมาณงานซ่อม</li><li><b>ประสานภายนอก:</b> ธนาคารไทยพาณิชย์ กรุงเทพ กสิกร กรมบังคับคดี บริษัทปิดงบ ผู้รับเหมา และเจ้าของห้อง</li><li><b>ข้อเสนอแนะ:</b> ประชุมกรรมการเพื่ออนุมัติงานความปลอดภัยเป็นวาระแรก กำหนดวันแล้วเสร็จและผู้ติดตามของทุกงาน และทบทวนสถานะรายสัปดาห์</li></ul>`)+'<p>งานหนึ่งอาจอยู่ได้หลายกลุ่ม ขั้นตอนถัดไปเป็นข้อเสนอจากหมายเหตุในเอกสาร</p>'+plan.map(([h,l])=>box(`${h} (${l.length})`,tb(['งาน','ผู้รับผิดชอบ','สถานะ','ขั้นตอนถัดไป','ประสานกับ','วันกำหนด'],l.map(d=>tr([d.t,d.o,st(d),d.nx,d.w,'ยังไม่ได้ระบุวันกำหนด']))))).join('')]];
+document.querySelector('main').innerHTML=pages.map(([n,h])=>`<section><h2>${n}</h2>${h}</section>`).join('');
+document.querySelector('nav').innerHTML=pages.map(([n],i)=>`<a href="#page-${i+1}">${i+1}. ${n}</a>`).join('');
+function show(){const i=Math.max(0,pages.findIndex((_,i)=>location.hash=='#page-'+(i+1)));document.querySelectorAll('section').forEach((e,j)=>e.classList.toggle('on',i==j));document.querySelectorAll('nav a').forEach((e,j)=>e.classList.toggle('on',i==j))}
+addEventListener('hashchange',show);show();
+</script></body></html>
